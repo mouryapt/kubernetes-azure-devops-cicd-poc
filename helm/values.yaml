@@ -1,0 +1,53 @@
+replicaCount: 2
+
+image:
+  repository: myregistry.azurecr.io/k8s-azure-devops-poc
+  tag: "latest"
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: true
+  host: poc.internal.example.com
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+keyvault:
+  vaultUrl: "https://my-poc-vault.vault.azure.net/"
+  secretNames:
+    - db-password
+    - kafka-credentials
+    - rabbitmq-credentials
+
+kafka:
+  brokers: "kafka-cluster-kafka-bootstrap.kafka.svc.cluster.local:9092"
+  topics:
+    - order-events
+    - user-events
+
+rabbitmq:
+  host: "rabbitmq.rabbitmq.svc.cluster.local"
+  port: 5672
+  vhost: "/"
+  queues:
+    - task-queue
+    - notification-queue
+
+mongodb:
+  connectionStringSecret: mongodb-connection-string
+  database: poc-db

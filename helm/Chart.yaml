@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kubernetes-azure-devops-cicd-poc
+description: Helm chart for cloud-native microservice with Azure DevOps CI/CD, ArgoCD GitOps, Key Vault integration
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
